@@ -73,6 +73,9 @@ projectsRouter.get(
         testScenarios: { select: { id: true, status: true } },
         issues: { where: { status: { notIn: ["DONE"] } }, orderBy: { createdAt: "desc" } },
         decisionLogs: { orderBy: { decidedAt: "desc" }, take: 10, include: { decidedBy: true } },
+        // 참여자 / 역할. Ordered by part so the overview can section without re-sorting; the PM
+        // row itself comes from `owner` above, which stays the single source of truth for PM.
+        members: { orderBy: [{ part: "asc" }, { createdAt: "asc" }], include: { user: true } },
       },
     });
     if (!project) throw new ApiError(404, "프로젝트를 찾을 수 없습니다.");

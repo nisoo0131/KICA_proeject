@@ -7,8 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Planning artifacts plus a working MVP scaffold:
 
 - `docs/project_planning_design_platform_PRD_3tier.md` — the full PRD (Korean). Source of truth for everything summarized below.
-- `design.md` — the UI design system spec (colors, spacing, typography, per-screen structure). Its "Anchor Screen 01–10" sections map 1:1 to `mockups/html/`.
-- `mockups/html/*.html` + `shared.css` — finished, design.md-conformant static reference implementations of the 10 core screens. `frontend/` ports these directly (same class names/tokens via `frontend/src/styles/design-system.css`, copied verbatim from `shared.css`) — treat the mockups as the approved visual/content source of truth, not something to redesign.
+- `design.md` — the UI design system spec (colors, spacing, typography, per-screen structure). Its "Anchor Screen 01–11" sections map 1:1 to `mockups/html/`.
+- `mockups/html/*.html` + `shared.css` — finished, design.md-conformant static reference implementations of the 11 core screens. `frontend/` ports these directly (same class names/tokens via `frontend/src/styles/design-system.css`, copied verbatim from `shared.css`) — treat the mockups as the approved visual/content source of truth, not something to redesign.
 - `mockups/*.png` — the original AI-generated moodboard images the HTML mockups were built from; superseded by the HTML versions for implementation purposes.
 - `frontend/` — Next.js (App Router, TypeScript) + Tailwind CSS. Client-side data fetching against the backend API (see `src/lib/api.ts`, `src/lib/useApi.ts`); no server-side fetching from Supabase.
 - `backend/` — Express + TypeScript REST API, Prisma ORM targeting Supabase Postgres. Routes in `src/routes/`, schema in `prisma/schema.prisma`, sample data in `prisma/seed.ts`.
@@ -21,7 +21,7 @@ Frontend (`cd frontend`): `npm install`, `npm run dev` (:3000), `npm run build`,
 
 ### Deferred (needs the user's own cloud accounts)
 
-Real authentication/login (current backend uses a stub `x-user-id` header, see `backend/src/middleware/auth.ts`), a live Supabase database connection, and actual deployment to Vercel/Render/Supabase. The three CLIs are installed locally but not yet logged in — deploying is a follow-up once the user runs `vercel login` / `supabase login` / `render login` themselves.
+Actual deployment to Vercel/Render/Supabase. (JWT login and role-based authorization are implemented — see `backend/src/routes/auth.ts` and `backend/src/lib/jwt.ts`; the Supabase connection is live.) The three CLIs are installed locally but not yet logged in — deploying is a follow-up once the user runs `vercel login` / `supabase login` / `render login` themselves.
 
 ## Product summary
 
@@ -65,6 +65,7 @@ Every Level 2/3 screen must keep a persistent breadcrumb-style context header: `
 Core entities (§14.1) and their relationships (§14.2):
 
 - **Project** 1—N **Requirement**, **Screen**, **TestScenario**, **Issue**, **DecisionLog**
+- **Project** N—M **User** via `ProjectMember` (참여자/역할), carrying `part` (PM / BUSINESS / DESIGN / DEV) and a free-text `duty`. `Project.ownerId` remains the single canonical PM — dashboards, the risk list, and the project list all read it as 담당자 — so the PM is *not* duplicated as a `ProjectMember` row; the overview screen renders the owner as the PM group.
 - **Requirement** N—M **Screen** via `RequirementScreenMap`
 - **Screen** 1—N **Wireframe**, 1—N **HiFiDesign** (both versioned: new version rows are appended, never overwritten — see versioning rule below)
 - **Requirement** N—M **TestScenario**, **Screen** N—M **TestScenario** via `TestRelation` (requirement_id/screen_id nullable, so a test can validate either or both)

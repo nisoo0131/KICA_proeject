@@ -5,5 +5,5 @@ const port = Number(process.env.PORT ?? 4000);
 const app = createApp();
 
 app.listen(port, () => {
-  console.log(`PlanFlow backend listening on http://localhost:${port}`);
+  console.log(`PlanLink backend listening on http://localhost:${port}`);
 });

@@ -108,6 +108,23 @@ export default function HomePage() {
             </div>
 
             <div className="card">
+              <div className="card-header"><span className="card-title">내 액션 아이템</span></div>
+              <div className="card-body">
+                {data.myActionItems.map((item) => (
+                  <div key={item.key} className="list-item">
+                    <div style={{ flex: 1 }}>
+                      <div className="li-title">{item.label}</div>
+                      <div className="li-sub">{item.description}</div>
+                    </div>
+                    {item.count > 0 && <span className="li-count">{item.count}</span>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="three-col">
+            <div className="card">
               <div className="card-header">
                 <span className="card-title">위험 프로젝트</span>
               </div>
@@ -126,23 +143,6 @@ export default function HomePage() {
                     </div>
                   ))
                 )}
-              </div>
-            </div>
-          </div>
-
-          <div className="three-col">
-            <div className="card">
-              <div className="card-header"><span className="card-title">내 액션 아이템</span></div>
-              <div className="card-body">
-                {data.myActionItems.map((item) => (
-                  <div key={item.key} className="list-item">
-                    <div style={{ flex: 1 }}>
-                      <div className="li-title">{item.label}</div>
-                      <div className="li-sub">{item.description}</div>
-                    </div>
-                    {item.count > 0 && <span className="li-count">{item.count}</span>}
-                  </div>
-                ))}
               </div>
             </div>
 
