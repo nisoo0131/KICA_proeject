@@ -13,7 +13,7 @@ import {
   FolderIcon,
   HomeIcon,
   ImageIcon,
-  SearchIcon,
+  ShieldIcon,
 } from "@/components/ui/Icons";
 
 const NAV = [
@@ -21,7 +21,8 @@ const NAV = [
   { href: "/projects", label: "프로젝트", icon: FolderIcon, match: (p: string) => p.startsWith("/projects") },
   { href: "/requirements", label: "요구사항", icon: ClipboardIcon, match: (p: string) => p.startsWith("/requirements") },
   { href: "/screens", label: "화면기획", icon: ImageIcon, match: (p: string) => p.startsWith("/screens") },
-  { href: "/test-issues", label: "테스트/이슈", icon: FlaskIcon, match: (p: string) => p.startsWith("/test-issues") },
+  { href: "/tests", label: "테스트", icon: FlaskIcon, match: (p: string) => p.startsWith("/tests") },
+  { href: "/issues", label: "이슈", icon: ShieldIcon, match: (p: string) => p.startsWith("/issues") },
 ];
 
 /** Routes rendered without the app chrome and without requiring a session. */
@@ -73,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <path d="M5 19V5l14 7-14 7Z" />
             </svg>
           </span>
-          PlanFlow
+          PlanLink
         </div>
         <nav className="nav-list">
           {NAV.map(({ href, label, icon: Icon, match }) => (
@@ -91,11 +92,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="main">
         <header className="topbar">
-          <div className="search-box">
-            <SearchIcon />
-            검색 (프로젝트, 요구사항, 화면...)
-          </div>
-          <button className="icon-btn" aria-label="알림">
+          <button className="icon-btn" aria-label="알림" style={{ marginLeft: "auto" }}>
             <BellIcon />
             <span className="badge-dot">8</span>
           </button>

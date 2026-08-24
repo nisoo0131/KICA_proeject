@@ -47,6 +47,7 @@ model User {
   decisionLogs   DecisionLog[]    @relation("DecisionBy")
   reviewComments ReviewComment[]  @relation("CommentAuthor")
   activityLogs   ActivityLog[]    @relation("ActivityActor")
+  memberships    ProjectMember[]  @relation("ProjectMembership")
 }
 
 enum ProjectStatus {
@@ -92,6 +93,32 @@ model Project {
   issues        Issue[]
   decisionLogs  DecisionLog[]
   activityLogs  ActivityLog[]
+  members       ProjectMember[]
+}
+
+enum ProjectPart {
+  PM // 기획/PM
+  BUSINESS // 사업파트
+  DESIGN // 디자인파트
+  DEV // 개발파트
+}
+
+// 참여자 / 역할 (design.md §7). `ownerId` above stays the project's single canonical PM — the
+// dashboard, risk list, and project list all read it as 담당자 — so this table carries the wider
+// team without duplicating that field.
+model ProjectMember {
+  projectId String
+  project   Project     @relation(fields: [projectId], references: [id])
+  userId    String
+  user      User        @relation("ProjectMembership", fields: [userId], references: [id])
+  part      ProjectPart
+  // 직무. Free text because the duty label varies per org, while `part` stays the stable
+  // grouping key the UI sections on.
+  duty      String?
+  createdAt DateTime    @default(now())
+
+  @@id([projectId, userId])
+  @@index([projectId, part])
 }
 
 enum RequirementType {

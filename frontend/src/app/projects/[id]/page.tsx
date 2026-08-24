@@ -13,7 +13,8 @@ import { formatDate, projectStatus } from "@/lib/labels";
 interface ProjectDetail {
   id: string; code: string; name: string; client: string | null; description: string | null;
   status: string; currentStage: string; progressRate: number; dueDate: string | null; createdAt: string;
-  owner: { name: string } | null;
+  owner: { name: string; email: string } | null;
+  members: { part: string; duty: string | null; user: { id: string; name: string; email: string } }[];
   requirements: { id: string; status: string }[];
   screens: { id: string; status: string }[];
   testScenarios: { id: string; status: string }[];
@@ -35,6 +36,23 @@ export default function ProjectOverviewPage({ params }: { params: Promise<{ id: 
   const artifactLabels: Record<string, string> = {
     requirements: "요구사항", screens: "화면정의", wireframes: "와이어프레임", hifiDesigns: "Hi-Fi 디자인", tests: "테스트",
   };
+
+  const partLabels: Record<string, string> = {
+    PM: "PM", BUSINESS: "사업파트", DESIGN: "디자인파트", DEV: "개발파트",
+  };
+  const memberGroups = ["PM", "BUSINESS", "DESIGN", "DEV"]
+    .map((part) => {
+      const rows = data.members
+        .filter((m) => m.part === part)
+        .map((m) => ({ key: m.user.id, name: m.user.name, duty: m.duty, email: m.user.email }));
+      // The project's owner is the canonical PM and is deliberately not stored as a member row,
+      // so it is surfaced here instead of being duplicated in the table.
+      if (part === "PM" && data.owner) {
+        rows.unshift({ key: "owner", name: data.owner.name, duty: "프로젝트 총괄", email: data.owner.email });
+      }
+      return { part, rows };
+    })
+    .filter((g) => g.rows.length > 0);
 
   return (
     <>
@@ -97,6 +115,26 @@ export default function ProjectOverviewPage({ params }: { params: Promise<{ id: 
         </div>
       </div>
 
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="card-header"><span className="card-title">참여자 / 역할</span></div>
+        <div className="card-body">
+          {memberGroups.length === 0 ? (
+            <EmptyState title="등록된 참여자가 없어요." />
+          ) : (
+            memberGroups.map((group) => (
+              <div key={group.part} style={{ marginBottom: 14 }}>
+                <div className="kv-label" style={{ marginBottom: 4 }}>{partLabels[group.part]}</div>
+                {group.rows.map((row) => (
+                  <div key={row.key} className="list-item">
+                    <Person name={row.name} sub={[row.duty, row.email].filter(Boolean).join(" · ")} />
+                  </div>
+                ))}
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
       <div className="two-col">
         <div className="card">
           <div className="card-header"><span className="card-title">미해결 이슈</span></div>
@@ -107,7 +145,7 @@ export default function ProjectOverviewPage({ params }: { params: Promise<{ id: 
               data.issues.map((issue) => (
                 <div key={issue.id} className="list-item">
                   <div style={{ flex: 1 }}>
-                    <Link href="/test-issues" className="li-title row-link">{issue.code} {issue.title}</Link>
+                    <Link href="/issues" className="li-title row-link">{issue.code} {issue.title}</Link>
                   </div>
                   <Badge label={issue.severity} bucket={issue.severity === "HIGH" ? "red" : issue.severity === "MEDIUM" ? "orange" : "gray"} />
                 </div>

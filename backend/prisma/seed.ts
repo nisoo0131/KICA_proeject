@@ -42,33 +42,34 @@ async function main() {
   await prisma.requirementScreenMap.deleteMany();
   await prisma.screen.deleteMany();
   await prisma.requirement.deleteMany();
+  await prisma.projectMember.deleteMany();
   await prisma.project.deleteMany();
   await prisma.user.deleteMany();
 
-  const COMPANY = "플랜플로우 주식회사";
-  const [minsoo, jihyun, jungwoo, yuri, jaehoon, soyeon, daeun, sumin] = await Promise.all(
+  const COMPANY = "한국정보인증";
+  const [sookyung, jihyun, jungwoo, yuri, jaehoon, soyeon, seojin, sumin] = await Promise.all(
     (
       [
-        { name: "김민수", email: "minsoo.kim@planflow.io", role: "ADMIN" },
-        { name: "이지현", email: "jihyun.lee@planflow.io", role: "BUSINESS" },
-        { name: "박정우", email: "jungwoo.park@planflow.io", role: "UIUX" },
-        { name: "최유리", email: "yuri.choi@planflow.io", role: "DEVELOPER" },
-        { name: "이재훈", email: "jaehoon.lee@planflow.io", role: "DEVELOPER" },
-        { name: "한소연", email: "soyeon.han@planflow.io", role: "PLANNER" },
-        { name: "정다은", email: "daeun.jung@planflow.io", role: "PLANNER" },
-        { name: "이수민", email: "sumin.lee@planflow.io", role: "BUSINESS" },
+        { name: "김수경", email: "ksk@kica.co.kr", role: "ADMIN" },
+        { name: "이지현", email: "jihyun.lee@kica.co.kr", role: "BUSINESS" },
+        { name: "박정우", email: "jungwoo.park@kica.co.kr", role: "UIUX" },
+        { name: "최유리", email: "yuri.choi@kica.co.kr", role: "DEVELOPER" },
+        { name: "이재훈", email: "jaehoon.lee@kica.co.kr", role: "DEVELOPER" },
+        { name: "한소연", email: "soyeon.han@kica.co.kr", role: "PLANNER" },
+        { name: "윤서진", email: "seojin.yoon@kica.co.kr", role: "PLANNER" },
+        { name: "이수민", email: "sumin.lee@kica.co.kr", role: "BUSINESS" },
       ] as const
     ).map((u) => prisma.user.create({ data: { ...u, company: COMPANY, passwordHash } }))
   );
 
   const projectDefs = [
-    { code: "AUTH-2025-01", name: "통합인증 리뉴얼", client: "플랜플로우 주식회사", ownerId: minsoo.id, status: "IN_PROGRESS", currentStage: "WIREFRAME", dueDate: daysFromNow(30), description: "기존 통합인증 시스템의 보안 강화 및 사용자 경험 개선을 위한 전면 리뉴얼 프로젝트입니다." },
+    { code: "AUTH-2025-01", name: "통합인증 리뉴얼", client: "한국정보인증", ownerId: sookyung.id, status: "IN_PROGRESS", currentStage: "WIREFRAME", dueDate: daysFromNow(30), description: "기존 통합인증 시스템의 보안 강화 및 사용자 경험 개선을 위한 전면 리뉴얼 프로젝트입니다." },
     { code: "KICA-2025-02", name: "KICA 대시보드 고도화", client: "데이터서비스팀", ownerId: jihyun.id, status: "DELAYED", currentStage: "SCREEN_DEF", dueDate: daysFromNow(-5), description: "KICA 운영 대시보드의 지표 표시 및 알림 기능을 고도화합니다." },
     { code: "MOB-2025-03", name: "모바일 신청 개선", client: "모바일서비스팀", ownerId: jungwoo.id, status: "IN_PROGRESS", currentStage: "SCHEDULE", dueDate: daysFromNow(20), description: "모바일 신청 플로우의 이탈률을 낮추기 위한 UX 개선 프로젝트입니다." },
     { code: "MEM-2025-04", name: "회원센터 개편", client: "CX혁신팀", ownerId: yuri.id, status: "TESTING", currentStage: "INTEGRATION_TEST", dueDate: daysFromNow(15), description: "회원센터 전체 메뉴 구조와 화면을 재설계합니다." },
     { code: "NOTI-2025-05", name: "알림 시스템 고도화", client: "플랫폼개발팀", ownerId: jaehoon.id, status: "DELAYED", currentStage: "SCREEN_DEF", dueDate: daysFromNow(-3), description: "채널별 알림 발송 조건과 템플릿 관리 기능을 개선합니다." },
     { code: "FIN-2025-06", name: "정산 프로세스 자동화", client: "경영지원팀", ownerId: soyeon.id, status: "IN_PROGRESS", currentStage: "HIFI", dueDate: daysFromNow(5), description: "수기로 처리되던 정산 프로세스를 자동화합니다." },
-    { code: "MYPG-2025-07", name: "마이페이지 개편", client: "디자인팀", ownerId: daeun.id, status: "IN_PROGRESS", currentStage: "SCREEN_DEF", dueDate: daysFromNow(40), description: "마이페이지 정보 구조를 단순화합니다." },
+    { code: "MYPG-2025-07", name: "마이페이지 개편", client: "디자인팀", ownerId: seojin.id, status: "IN_PROGRESS", currentStage: "SCREEN_DEF", dueDate: daysFromNow(40), description: "마이페이지 정보 구조를 단순화합니다." },
     { code: "RPT-2025-08", name: "보고서 자동 생성", client: "데이터서비스팀", ownerId: sumin.id, status: "TESTING", currentStage: "INTEGRATION_TEST", dueDate: daysFromNow(25), description: "정기 보고서를 자동으로 생성하는 기능을 추가합니다." },
   ] as const;
 
@@ -80,6 +81,29 @@ async function main() {
     projects.push(project);
   }
   const [authProj, kicaProj, mobProj, memProj, notiProj, finProj] = projects;
+
+  // ---- 참여자 / 역할 ----
+  // The project's own `ownerId` is the canonical PM, so it is deliberately not repeated here —
+  // the overview screen renders the owner as the PM row and these rows as the rest of the team.
+  const memberDefs: Array<[string, string, "BUSINESS" | "DESIGN" | "DEV", string]> = [];
+  const partPool = [
+    { user: jihyun, part: "BUSINESS" as const, duty: "비즈니스 분석" },
+    { user: sumin, part: "BUSINESS" as const, duty: "사업 기획" },
+    { user: jungwoo, part: "DESIGN" as const, duty: "UI/UX 디자이너" },
+    { user: yuri, part: "DEV" as const, duty: "QA 엔지니어" },
+    { user: jaehoon, part: "DEV" as const, duty: "백엔드 개발" },
+    { user: soyeon, part: "DEV" as const, duty: "프론트엔드 개발" },
+  ];
+  for (const project of projects) {
+    for (const { user, part, duty } of partPool) {
+      // A project's own PM never doubles as a member row.
+      if (user.id === project.ownerId) continue;
+      memberDefs.push([project.id, user.id, part, duty]);
+    }
+  }
+  await prisma.projectMember.createMany({
+    data: memberDefs.map(([projectId, userId, part, duty]) => ({ projectId, userId, part, duty })),
+  });
 
   // ---- 통합인증 리뉴얼: fully fleshed out requirement -> screen -> wireframe -> hifi -> test chain ----
   const req103 = await prisma.requirement.create({
@@ -154,10 +178,10 @@ async function main() {
 
   await prisma.wireframe.createMany({
     data: [
-      { screenId: scr024.id, version: "v1", status: "CONFIRMED", link: "https://figma.com/file/scr024-v1", authorId: minsoo.id, createdAt: daysFromNow(-10) },
+      { screenId: scr024.id, version: "v1", status: "CONFIRMED", link: "https://figma.com/file/scr024-v1", authorId: sookyung.id, createdAt: daysFromNow(-10) },
       { screenId: scr024.id, version: "v2", status: "REVISING", link: "https://figma.com/file/scr024-v2", authorId: jungwoo.id, createdAt: daysFromNow(-6) },
       { screenId: scr024.id, version: "v3", status: "CONFIRMED", link: "https://figma.com/file/scr024-v3", authorId: jihyun.id, createdAt: daysFromNow(-3) },
-      { screenId: scr024.id, version: "v4", status: "REVIEW_REQUESTED", link: "https://figma.com/file/scr024-v4", authorId: minsoo.id, createdAt: daysFromNow(-1) },
+      { screenId: scr024.id, version: "v4", status: "REVIEW_REQUESTED", link: "https://figma.com/file/scr024-v4", authorId: sookyung.id, createdAt: daysFromNow(-1) },
     ],
   });
 
@@ -173,7 +197,7 @@ async function main() {
     data: [
       { targetType: "requirement", targetId: req103.id, authorId: jaehoon.id, type: "CHANGE_REQUEST", content: "비밀번호 규칙 안내 툴팁 문구를 보완하고, 인증서 용도 선택 옵션을 최신 목록으로 업데이트해주세요.", status: "UNRESOLVED", createdAt: daysFromNow(-4) },
       { targetType: "requirement", targetId: req103.id, authorId: yuri.id, type: "CONFIRM_REQUEST", content: "승인 후 다운로드 URL 제공 방식은 S3 pre-signed URL로 진행하면 될 것 같습니다.", status: "UNRESOLVED", createdAt: daysFromNow(-2) },
-      { targetType: "screen", targetId: scr024.id, authorId: minsoo.id, type: "GENERAL", content: "'인증서 선택' 영역의 라벨을 더 명확하게 변경해 주세요.", status: "UNRESOLVED", createdAt: daysFromNow(-5) },
+      { targetType: "screen", targetId: scr024.id, authorId: sookyung.id, type: "GENERAL", content: "'인증서 선택' 영역의 라벨을 더 명확하게 변경해 주세요.", status: "UNRESOLVED", createdAt: daysFromNow(-5) },
       { targetType: "hifi_design", targetId: scr024.id, authorId: jungwoo.id, type: "GENERAL", content: "입력 필드 도움말 문구를 더 명확하게 수정해주세요.", status: "UNRESOLVED", createdAt: daysFromNow(-1) },
     ],
   });
@@ -193,7 +217,7 @@ async function main() {
 
   await prisma.issue.createMany({
     data: [
-      { code: "ISS-246", projectId: authProj.id, title: "로그인 시 간헐적으로 세션이 만료되는 현상", severity: "HIGH", status: "RECEIVED", ownerId: minsoo.id, relatedScreenId: scr210.id, createdAt: daysFromNow(-2) },
+      { code: "ISS-246", projectId: authProj.id, title: "로그인 시 간헐적으로 세션이 만료되는 현상", severity: "HIGH", status: "RECEIVED", ownerId: sookyung.id, relatedScreenId: scr210.id, createdAt: daysFromNow(-2) },
       { code: "ISS-245", projectId: kicaProj.id, title: "대시보드 지표 클릭 시 상세 데이터 미표시", severity: "MEDIUM", status: "IN_PROGRESS", ownerId: jaehoon.id, createdAt: daysFromNow(-3) },
       { code: "ISS-238", projectId: mobProj.id, title: "역할 권한 변경 후 즉시 반영되지 않는 문제", severity: "HIGH", status: "IN_PROGRESS", ownerId: jaehoon.id, createdAt: daysFromNow(-4) },
       { code: "ISS-233", projectId: mobProj.id, title: "대용량 파일 업로드 시 타임아웃 발생", severity: "HIGH", status: "IN_PROGRESS", ownerId: jaehoon.id, createdAt: daysFromNow(-6) },

@@ -28,13 +28,18 @@ function LoginShell({ children }: { children: React.ReactNode }) {
       }}
     >
       <div style={{ width: "100%", maxWidth: 400 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 9, justifyContent: "center", marginBottom: 28 }}>
-          <span className="logo-mark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-              <path d="M5 19V5l14 7-14 7Z" />
-            </svg>
-          </span>
-          <span style={{ fontSize: 21, fontWeight: 700, color: "var(--navy)" }}>PlanFlow</span>
+        <div style={{ marginBottom: 28 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 9, justifyContent: "center" }}>
+            <span className="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <path d="M5 19V5l14 7-14 7Z" />
+              </svg>
+            </span>
+            <span style={{ fontSize: 21, fontWeight: 700, color: "var(--navy)" }}>PlanLink</span>
+          </div>
+          <p style={{ marginTop: 6, textAlign: "center", fontSize: 13, color: "var(--text-secondary)" }}>
+            기획의 흐름을 잇다
+          </p>
         </div>
         {children}
       </div>
@@ -124,7 +129,7 @@ function LoginForm() {
                 autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@planflow.io"
+                placeholder="name@kica.co.kr"
                 disabled={submitting}
                 aria-invalid={Boolean(emailError)}
               />
